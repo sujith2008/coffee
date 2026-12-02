@@ -1,0 +1,67 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport"
+          content="width=device-width, initial-scale=1.0">
+
+    <title>The Great Coffee - Rating App</title>
+
+    <link rel="stylesheet"
+          href="{{ url_for('static', filename='style.css') }}">
+</head>
+
+<body>
+
+    <main class="container">
+
+        <header class="hero">
+            <h1>☕ The Great Coffee</h1>
+            <p>Vote for your favourite coffee!</p>
+        </header>
+
+        <section class="coffee-list">
+
+            {% for coffee in coffees %}
+
+            <div class="coffee-card">
+
+                <div class="coffee-icon">☕</div>
+
+                <div class="coffee-info">
+
+                    <h2>{{ coffee.name }}</h2>
+
+                    <p>{{ coffee.description }}</p>
+
+                    <p class="votes"
+                       id="count-{{ coffee.id }}">
+                        Votes: {{ coffee.votes }}
+                    </p>
+
+                </div>
+
+                <button onclick="voteForCoffee({{coffee.id }}, this)">
+                    + Vote
+                </button>
+
+            </div>
+
+            {% endfor %}
+
+        </section>
+
+        <p id="message"></p>
+
+        <footer>
+            Made with Python, Flask and SQLite
+        </footer>
+
+    </main>
+
+    <script src="{{ url_for('static', filename='script.js') }}">
+    </script>
+
+</body>
+</html>
